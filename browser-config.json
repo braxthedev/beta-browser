@@ -1,5 +1,5 @@
 {
-  "version": "0.8.3",
+  "version": "0.8.2",
   "appName": "Beta Browser",
   "searchProvider": "google",
   "startingCredits": 50,
@@ -9,6 +9,6 @@
   "defaultTheme": "soft-midnight",
   "restoreSession": true,
   "autoCheckUpdates": true,
-  "autoDownloadUpdates": true,
-  "updateCheckIntervalHours": 6
+  "autoDownloadUpdates": false,
+  "updateCheckIntervalHours": 0.1
 }
