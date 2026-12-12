@@ -1,0 +1,30 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const publisher = fs.readFileSync(path.join(root, 'scripts', 'publishing', 'publish-release.ps1'), 'utf8');
+assert.match(publisher, /\$Root = \$PSScriptRoot[\s\S]*?while \(\$Root[\s\S]*?Test-Path -LiteralPath \(Join-Path \$Root 'package\.json'\)/, 'publisher must walk from scripts/publishing to the folder containing package.json');
+assert.match(publisher, /Project root: \$Root/, 'publisher should print the detected project root before validation');
+assert.match(fs.readFileSync(path.join(root, 'BETAPUBLISH.cmd'), 'utf8'), /%~dp0package\.json/, 'root publisher command must validate beside itself');
+console.log('Publisher root tests passed: the helper locates BetaBrowser/package.json from scripts/publishing.');
+
+assert.match(publisher, /\$remoteNames = @\(& \$git remote 2>\$null\)/, 'publisher must safely list remotes even when origin is absent');
+assert.match(publisher, /\$remoteNames -contains 'origin'[\s\S]*?remote add origin/, 'publisher must add origin when a previous interrupted run initialized an empty git repo');
+assert.match(publisher, /verifiedOrigin/, 'publisher must verify the configured origin URL');
+console.log('Publisher recovery tests passed: missing origin is recreated safely.');
+
+assert.match(publisher, /git fetch origin main/, 'publisher must fetch the existing GitHub main branch before pushing');
+assert.match(publisher, /git merge --allow-unrelated-histories --strategy=ours --no-edit origin\/main/, 'publisher must safely merge a GitHub-created initial commit');
+assert.match(publisher, /git merge --abort/, 'publisher must abort a conflicted merge cleanly');
+assert.match(publisher, /git push --set-upstream origin main/, 'publisher must push the merged branch');
+assert.match(publisher, /Type RESET for one-time clean reset/, 'publisher must require an explicit typed confirmation before destructive reset');
+assert.match(publisher, /gh release delete[\s\S]*?git push origin --delete \$remoteTagNames/, 'reset mode must remove old GitHub releases and all remote tags');
+assert.match(publisher, /--force-with-lease=refs\/heads\/main:\$remoteMainSha/, 'reset mode must use a lease-protected replacement of main');
+assert.match(publisher, /if \(\$DoRepositoryReset\)[\s\S]*?else \{[\s\S]*?Safely merging the existing GitHub main branch/, 'normal future publishes must preserve history without repeating the reset');
+assert.match(publisher, /already exists on GitHub but its source files differ/, 'publisher must reject stale release tags instead of reusing an old installer');
+assert.match(publisher, /head_branch -eq \$Tag -and \$_.event -eq 'push'/, 'publisher must wait for the exact tag workflow run');
+assert.match(publisher, /actions\/runs\?event=push&per_page=100/, 'publisher must discover workflow runs through the GitHub REST API');
+assert.match(publisher, /actions\/runs\/\$\(\$run\.id\)/, 'publisher must poll the exact workflow run through the GitHub REST API');
+assert.doesNotMatch(publisher, /\$gh run (list|view)/, 'publisher must avoid GitHub CLI run list/view argument parsing failures');
+console.log('Publisher history tests passed: normal publishes preserve history; one-time reset requires typed confirmation, deletes old releases/tags, and uses force-with-lease.');

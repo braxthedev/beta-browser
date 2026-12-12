@@ -1,0 +1,14 @@
+{
+  "id": "soft-midnight",
+  "name": "Soft Midnight",
+  "description": "A calm dark palette with subtle blue accents.",
+  "colors": {
+    "accent": "#7d9bc9",
+    "background": "#171b21",
+    "surface": "#1e242c",
+    "surface2": "#272f39",
+    "text": "#e8edf3",
+    "muted": "#9aa5b2"
+  },
+  "glow": false
+}

@@ -1,0 +1,25 @@
+BETA BROWSER 0.8.0 - START HERE
+
+TO GET THE WINDOWS INSTALLER:
+1. Extract this complete BetaBrowser folder.
+2. Double-click BETAPUBLISH.cmd.
+3. Sign in to GitHub as braxthedev when the browser sign-in opens.
+4. The helper uploads this project, starts the Windows installer build, downloads the installer, and offers to launch Setup.
+5. After Setup completes, open Beta Browser from the desktop or Start menu.
+
+NORMAL USERS DO NOT NEED NODE.JS. The browser's Node.js runtime and Chromium are bundled in the installed application. Node.js is used only on the remote GitHub Actions build machine.
+
+IMPORTANT: This project publishes source code to the public repository https://github.com/braxthedev/beta-browser. Do not put passwords, tokens, or private files into this folder.
+
+FEATURES: Built-in beta:// pages inside the currently selected tab, tab strip scroll arrows, Right Shift command bar, customizable themes, offline mini-games, Beta Extensions, external app permission prompts, and video Picture-in-Picture.
+
+UPDATES: Installed builds check GitHub Releases at startup and every six hours, download new versions, then apply on restart or app quit. Source mode does not auto-update.
+
+If publishing fails, keep the terminal message and open https://github.com/braxthedev/beta-browser/actions. See README.md and UPDATING.md for details.
+
+BETA SEARCH: BetaGo, the address bar and homepage use Google Search only, matching the original 1.5.5 implementation. There is no provider switcher in this build.
+HOME: Beta Home is rendered directly inside the browser shell in the central content area, so it remains visible even if the separate local new-tab document or preload bridge fails. Search uses the same Google-only current-tab navigation as the address bar. Bookmarks, recently visited sites, Credits/Level and saved backgrounds are shown on Home. Customize colors, gradients, and local image/video backgrounds in Settings.
+
+PERFORMANCE: Restored tabs are lazy-loaded, inactive tabs are background-throttled, and homepage/video work is debounced to reduce startup and background activity.
+
+CONFIGURATION: Edit browser-config.json to set version, new-profile starting credits, Beta Account welcome credits, starting XP, Creator publishing fee, default theme and update defaults. The launcher, build and publisher automatically synchronize package.json from browser-config.json. Existing user balances are preserved.
