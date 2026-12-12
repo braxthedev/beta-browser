@@ -1,0 +1,37 @@
+name: Beta Browser Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beta-browser-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    name: Build and publish Windows x64 installer
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node.js (build machine only)
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.23.0'
+      - name: Install pinned dependencies
+        run: npm install --include=dev --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Install and verify Electron runtime explicitly
+        run: node scripts/ensure-electron.js
+      - name: Run project and integration checks
+        run: npm test
+      - name: Build and publish Windows installer plus update metadata
+        run: npm run publish:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

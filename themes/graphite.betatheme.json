@@ -1,0 +1,14 @@
+{
+  "id": "graphite",
+  "name": "Graphite",
+  "description": "A neutral charcoal workspace for everyday browsing.",
+  "colors": {
+    "accent": "#a4b0bf",
+    "background": "#191c20",
+    "surface": "#22272d",
+    "surface2": "#2d333b",
+    "text": "#eef1f4",
+    "muted": "#a0a9b3"
+  },
+  "glow": false
+}
