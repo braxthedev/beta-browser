@@ -1,0 +1,7 @@
+BETA BROWSER OFFICIAL REPOSITORY
+https://github.com/braxthedev/beta-browser
+
+Actions: https://github.com/braxthedev/beta-browser/actions
+Releases: https://github.com/braxthedev/beta-browser/releases
+
+Run BETAPUBLISH.cmd to publish this source and generate the Windows Setup installer.
