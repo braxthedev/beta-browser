@@ -1,0 +1,14 @@
+{
+  "id": "soft-sage",
+  "name": "Soft Sage",
+  "description": "Muted green accents with comfortable neutral surfaces.",
+  "colors": {
+    "accent": "#78a18d",
+    "background": "#17201d",
+    "surface": "#202c27",
+    "surface2": "#2a3932",
+    "text": "#e8f0eb",
+    "muted": "#a0b1a7"
+  },
+  "glow": false
+}
