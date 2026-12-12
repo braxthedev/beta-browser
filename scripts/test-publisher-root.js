@@ -1,0 +1,45 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const publisher = fs.readFileSync(path.join(root, 'scripts', 'publishing', 'publish-release.ps1'), 'utf8');
+assert.match(publisher, /\$Root = \$PSScriptRoot[\s\S]*?while \(\$Root[\s\S]*?Test-Path -LiteralPath \(Join-Path \$Root 'package\.json'\)/, 'publisher must walk from scripts/publishing to the folder containing package.json');
+assert.match(publisher, /Project root: \$Root/, 'publisher should print the detected project root before validation');
+assert.match(fs.readFileSync(path.join(root, 'BETAPUBLISH.cmd'), 'utf8'), /%~dp0package\.json/, 'root publisher command must validate beside itself');
+console.log('Publisher root tests passed: the helper locates BetaBrowser/package.json from scripts/publishing.');
+
+assert.match(publisher, /\$remoteNames = @\(& \$git remote 2>\$null\)/, 'publisher must safely list remotes even when origin is absent');
+assert.match(publisher, /\$remoteNames -contains 'origin'[\s\S]*?remote add origin/, 'publisher must add origin when a previous interrupted run initialized an empty git repo');
+assert.match(publisher, /verifiedOrigin/, 'publisher must verify the configured origin URL');
+console.log('Publisher recovery tests passed: missing origin is recreated safely.');
+
+assert.match(publisher, /git fetch origin main/, 'publisher must fetch the existing GitHub main branch before pushing');
+assert.match(publisher, /git merge --allow-unrelated-histories --strategy=ours --no-edit origin\/main/, 'publisher must safely merge a GitHub-created initial commit');
+assert.match(publisher, /git merge --abort/, 'publisher must abort a conflicted merge cleanly');
+assert.match(publisher, /git push --set-upstream origin main/, 'publisher must push the merged branch');
+assert.doesNotMatch(publisher, /Read-Host ['\"]Type RESET|DoRepositoryReset|--force-with-lease|git push origin --delete/, 'publisher must not prompt for RESET, delete tags, or force-replace main');
+assert.match(publisher, /Safely merging the existing GitHub main branch/, 'publisher must preserve and merge existing main history');
+assert.match(publisher, /releases\?per_page=100[\s\S]*?release\.id[\s\S]*?--method DELETE/, 'publisher must remove same-version duplicate release entries by release ID');
+assert.doesNotMatch(publisher, /gh release delete/, 'publisher must not delete releases by ambiguous tag name');
+assert.match(publisher, /preserving the tag and building the current main source/, 'publisher must preserve existing tags while building the latest main source');
+assert.match(publisher, /gh workflow run release\.yml --repo \$FullRepo --ref main[\s\S]*?release_tag=\$Tag/, 'publisher must dispatch latest main source while passing the release tag as an input');
+assert.match(publisher, /head_branch -eq 'main' -and \$_.event -eq 'workflow_dispatch'/, 'publisher must wait for the manually dispatched main-source build');
+assert.match(publisher, /actions\/runs\?event=workflow_dispatch&per_page=100/, 'publisher must discover manually dispatched runs through the GitHub REST API');
+assert.match(publisher, /actions\/runs\/\$\(\$run\.id\)/, 'publisher must poll the exact workflow run through the GitHub REST API');
+assert.doesNotMatch(publisher, /\$gh run (list|view)/, 'publisher must avoid GitHub CLI run list/view argument parsing failures');
+console.log('Publisher history tests passed: no RESET prompt, no tag deletion or force-push, and same-version duplicate releases are cleaned by ID.');
+
+const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'release.yml'), 'utf8');
+assert.match(workflow, /workflow_dispatch:/, 'release workflow must be manually dispatchable for an existing tag');
+assert.doesNotMatch(workflow, /^\s*cache:\s*npm\s*$/m, 'setup-node must not enable npm cache when no lockfile is committed');
+assert.match(workflow, /ref: main/, 'release workflow must build the current main source even when the version tag already exists');
+assert.match(workflow, /npm run dist:win/, 'workflow must build without electron-builder auto-publishing');
+assert.match(workflow, /Get-ChildItem -Path 'release\/BetaBrowserInstaller\.exe'/, 'workflow must verify the generated installer before upload');
+assert.match(workflow, /softprops\/action-gh-release@v2/, 'workflow must upload the verified installer as a distinct release step');
+assert.match(workflow, /release\/BetaBrowserInstaller\.exe/, 'workflow must publish only the exact installer filename');
+assert.doesNotMatch((workflow.match(/files: \|\n([\s\S]*?)\n        env:/) || ['', ''])[1], /blockmap/i, 'workflow upload list must never include blockmap files');
+assert.match(publisher, /Expected exactly one GitHub release entry/, 'publisher must verify there is only one release for the version');
+assert.match(publisher, /\$InstallerName = \"BetaBrowserInstaller\.exe\"/, 'publisher must download the exact installer filename');
+assert.doesNotMatch(workflow, /npm run publish:win/, 'workflow must not use electron-builder build-and-publish in one step');
+console.log('Release workflow tests passed: manual dispatch, standalone build, installer verification and one explicit upload.');

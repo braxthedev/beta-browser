@@ -1,0 +1,38 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const main = fs.readFileSync(path.join(root, 'electron/main.js'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'electron/ui/app.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'electron/ui/index.html'), 'utf8');
+const styles = fs.readFileSync(path.join(root, 'electron/ui/styles.css'), 'utf8');
+const newtab = fs.readFileSync(path.join(root, 'electron/ui/newtab.js'), 'utf8');
+const session = fs.readFileSync(path.join(root, 'electron/session-state.js'), 'utf8');
+assert.doesNotMatch(main + app + session, /isBetaTab|BetaTab|beta-tab-router/, 'the BetaTab feature must not exist');
+assert.match(main, /function openBetaPage\([\s\S]*?let tab = getActiveTab\(\)/, 'built-in pages open in the current selected tab');
+assert.match(main, /function loadTabContents\([\s\S]*?tab\.hasLoaded = true[\s\S]*?resolveInternalUrl\(contentUrl\)/, 'the active tab including Beta Home loads a real page');
+assert.doesNotMatch(main, /tab\.url === INTERNAL_NEW_TAB && !tab\.internalPage\)\s*\{\s*tab\.loading = false;\s*return false;/, 'Beta Home must not be skipped by tab loading');
+assert.match(main, /function refreshOpenNewTabs\(\)[\s\S]*?tab\.url !== INTERNAL_NEW_TAB[\s\S]*?loadTabContents\(tab\)/, 'homepage settings refresh the active native tab while leaving background tabs lazy');
+assert.match(main, /function syncActiveView\(\)[\s\S]*?if \(panelOpen \|\| chromeOverlayOpen\)/, 'only built-in panels and modal overlays detach the active native page view');
+assert.match(main, /function createWindow\(\)[\s\S]{0,3000}contentView\.addChildView\(chromeView\)/, 'the browser shell is attached as the base native view');
+assert.match(main, /function syncActiveView\(\)[\s\S]*?parent\.addChildView\(tab\.view\);[\s\S]{0,120}tab\.view\.setBounds\(lastContentBounds\)/, 'the webpage is appended above the browser shell but clipped to the central page area');
+assert.doesNotMatch(main.match(/function syncActiveView\(\)[\s\S]*?\n}\nfunction applyContentBounds/)?.[0] || '', /tab\.url === INTERNAL_NEW_TAB/, 'Home must not be specially detached from the native tab renderer');
+assert.match(main, /setBackgroundThrottling\(true\)/, 'inactive tabs allow Chromium background throttling');
+assert.match(main, /setBackgroundThrottling\(false\)/, 'the active tab keeps foreground rendering');
+assert.match(main, /const scheduleVideoControls = \(\) =>[\s\S]*?setTimeout\(\(\) =>[\s\S]*?420/, 'video-control injection is debounced');
+assert.match(html, /id="page-placeholder" class="page-placeholder hidden"/, 'the opaque loading placeholder cannot hide the native webpage');
+assert.doesNotMatch(html + app + styles, /home-frame|syncHomeFrame/, 'homepage must not depend on an iframe');
+assert.doesNotMatch(styles, /#web-content\.home-active #page-input-proxy/, 'Home uses the real native page surface, not a shell-native proxy');
+assert.match(styles, /#web-content \{ flex: 1; min-width: 0; min-height: 0; position: relative; background: transparent;/, 'the central viewport remains transparent so the native page is visible');
+assert.match(newtab, /window\.betaNewTab/, 'Beta Home uses its isolated preload bridge for native navigation');
+assert.match(main, /tab\.view\.webContents\.loadFile\(fallbackPath, \{ query: \{ engine: 'google' \} \}\)/, 'homepage loading retries the bundled page without optional query parameters if resolution fails');
+console.log('Current-tab tests passed: websites and Home use native tab views; restored tabs stay lazy.');
+
+// Home is the bundled newtab document, and its own isolated preload owns search.
+assert.match(main, /path\.join\(__dirname, 'ui', 'newtab\.html'\)/);
+assert.doesNotMatch(html, /id=\"home-surface\"/);
+assert.match(app, /function renderHomeSurface\(/);
+assert.match(fs.readFileSync(path.join(root, 'electron', 'newtab-preload.js'), 'utf8'), /exposeInMainWorld\('betaNewTab'/);
+assert.match(newtab, /GOOGLE_SEARCH_URL/);
+console.log('Native Home document and Google search bridge assertions passed.');
