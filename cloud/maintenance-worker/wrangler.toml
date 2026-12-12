@@ -1,0 +1,7 @@
+name = "beta-browser-maintenance"
+main = "worker.js"
+compatibility_date = "2026-12-11"
+
+[[kv_namespaces]]
+binding = "MAINTENANCE_KV"
+id = "REPLACE_WITH_YOUR_CLOUDFLARE_KV_NAMESPACE_ID"
