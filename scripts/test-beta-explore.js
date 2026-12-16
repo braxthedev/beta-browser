@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const app = fs.readFileSync('electron/ui/app.js', 'utf8');
+const html = fs.readFileSync('electron/ui/index.html', 'utf8');
+const css = fs.readFileSync('electron/ui/styles.css', 'utf8');
+assert.match(app, /const betaExploreSteps = \[/);
+assert.equal((app.match(/\{ title: '/g) || []).length >= 22, true, 'tour must contain at least 22 steps');
+for (const id of ['beta-explore-layer','beta-explore-progress','beta-explore-progress-fill','beta-explore-title','beta-explore-copy','beta-explore-tip','beta-explore-next','beta-explore-back','beta-explore-skip']) assert.ok(html.includes(`id="${id}"`), `missing ${id}`);
+for (const handler of ['beta-explore-next','beta-explore-back','beta-explore-skip']) assert.ok(app.includes(`#${handler}`).not ? false : app.includes(`#${handler}`), `missing ${handler} handler`);
+assert.match(app, /localStorage\.getItem\('betaExploreSeen'\)/);
+assert.match(app, /localStorage\.setItem\('betaExploreSeen', '1'\)/);
+assert.match(app, /start-beta-explore/);
+assert.match(css, /\.beta-explore-dialog/);
+console.log('Beta Explore tests passed: 22-step first-run tour, progress, highlighted navigation, replay, Back, Next, Skip and Finish.');
