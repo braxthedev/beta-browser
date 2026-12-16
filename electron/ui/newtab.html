@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../app-icons/beta.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https: file:; media-src 'self' file: blob:; connect-src 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>New Tab - Beta Browser</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body class="bg-mist">
+  <div id="home-background-media" aria-hidden="true"><img id="home-background-image" alt=""><video id="home-background-video" muted autoplay loop playsinline></video></div>
+  <div id="home-background-scrim" aria-hidden="true"></div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
+  <main class="home">
+    <header class="topline">
+      <div class="brand-lockup">
+        <div class="beta-mark"><img src="../../app-icons/beta.png" alt=""></div>
+        <div class="topline-copy"><span>Beta Search</span><small>The web, your way</small></div>
+      </div>
+      <div class="topline-right">
+        <div class="clock-block"><strong id="clock">--:--</strong><span id="clock-date">Loading date</span></div>
+        <div class="profile-chips">
+          <button class="home-customize-button" id="customize-home" type="button" title="Customize theme and wallpaper">Customize</button>
+          <div class="level-chip"><span class="level-dot">LV</span><span>Level <b id="level">1</b></span><i class="level-track"><i id="level-progress"></i></i></div>
+          <button class="credit-chip" id="rewards-link" type="button" title="Open rewards"><span class="credit-symbol">C</span><b id="credits">50</b><span>credits</span></button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-meta">
+        <div class="date-line" id="date-line">BETA SEARCH</div>
+        <div class="streak-pill" id="streak-pill">STREAK <span id="streak-count">0</span> DAYS</div>
+      </div>
+      <h1 id="greeting">Search without limits.</h1>
+      <p class="hero-note">Search the web with Google.</p>
+      <form id="search-form" class="search-box">
+        <span class="search-icon" aria-hidden="true"><i></i></span>
+        <input id="search-input" autofocus autocomplete="off" placeholder="Search the web with Google..." aria-label="Search the web">
+        <span class="search-hint">Enter</span>
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <div id="search-suggestions" class="search-suggestions hidden" role="listbox" aria-label="Recent searches"></div>
+      <div class="hero-footer"><span class="privacy-label"><i></i> Beta Search · no Google account required</span><span class="keyboard-hint">Ctrl + L to search from anywhere</span></div>
+      <div class="explore-topics"><span>Explore</span><button type="button" data-query="technology news">Technology</button><button type="button" data-query="learn something new">Learning</button><button type="button" data-query="gaming news">Gaming</button><button type="button" data-query="design inspiration">Design</button><button type="button" data-query="science discoveries">Science</button></div>
+    </section>
+
+    <div class="dashboard-grid">
+      <section id="bookmarks-section" class="content-section bookmarks-section">
+        <div class="section-heading"><div><h2>Quick links</h2><p>Your bookmarked places.</p></div><span class="section-count" id="bookmark-count">0 saved</span></div>
+        <div class="site-grid" id="quick-grid"></div>
+      </section>
+
+      <section class="connection-card" aria-labelledby="connection-title">
+        <div class="connection-top"><div><div class="eyebrow">NETWORK</div><h2 id="connection-title">Connection check</h2><p>Check how your Wi-Fi or internet connection is doing.</p></div><div class="connection-mark">NET</div></div>
+        <div class="connection-metrics">
+          <div><small>Ping</small><strong id="home-ping">--</strong><span>ms</span></div>
+          <div><small>Download</small><strong id="home-download">--</strong><span>Mbps</span></div>
+          <div><small>Upload</small><strong id="home-upload">--</strong><span>Mbps</span></div>
+        </div>
+        <div class="connection-bottom"><span id="connection-updated">No test run yet</span><button id="open-speed-test" type="button">Run speed test</button></div>
+      </section>
+    </div>
+
+    <section id="recent-section" class="content-section recent-section">
+      <div class="section-heading"><div><h2>Recently visited</h2><p>Pick up from your recent browsing.</p></div><span class="section-count">This device</span></div>
+      <div class="recent-grid" id="recent-grid"></div>
+    </section>
+
+    <footer><span>Beta Browser | A quieter home for your everyday web</span><span id="footer-timezone"></span></footer>
+  </main>
+  <script src="newtab.js"></script>
+</body>
+</html>

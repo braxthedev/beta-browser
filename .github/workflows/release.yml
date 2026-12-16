@@ -1,0 +1,68 @@
+name: Beta Browser Windows Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag to build and publish
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beta-browser-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    name: Build, verify and upload Windows x64 installer
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the just-published main source
+        uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.23.0'
+          # This project intentionally has no npm lockfile; do not enable setup-node's npm cache.
+      - name: Install pinned dependencies
+        run: npm install --include=dev --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Install and verify Electron runtime
+        run: node scripts/ensure-electron.js
+      - name: Run project and integration checks
+        run: npm test
+      - name: Build installer without publishing from electron-builder
+        run: npm run dist:win
+      - name: Generate electron-updater metadata
+        run: node scripts/generate-update-manifest.js
+      - name: Verify installer and update metadata
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -Path 'release/BetaBrowserInstaller.exe' -File)
+          if ($files.Count -ne 1) { throw "Expected exactly release/BetaBrowserInstaller.exe; found $($files.Count)." }
+          if ($files[0].Length -lt 10000000) { throw "Installer is unexpectedly small: $($files[0].Length) bytes." }
+          $metadata = @(Get-ChildItem -Path 'release/latest.yml' -File)
+          if ($metadata.Count -ne 1) { throw "Expected release/latest.yml for in-app auto-updates; found $($metadata.Count)." }
+          $blockmap = @(Get-ChildItem -Path 'release/BetaBrowserInstaller.exe.blockmap' -File)
+          if ($blockmap.Count -ne 1) { throw "Expected the installer blockmap for differential auto-updates; found $($blockmap.Count)." }
+          "Verified installer: $($files[0].FullName) ($($files[0].Length) bytes), generated latest.yml and blockmap." | Write-Host
+      - name: Upload verified installer to the existing GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: Beta Browser ${{ inputs.release_tag }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          files: |
+            release/BetaBrowserInstaller.exe
+            release/BetaBrowserInstaller.exe.blockmap
+            release/latest.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
