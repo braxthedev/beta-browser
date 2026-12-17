@@ -1,0 +1,134 @@
+{
+  "name": "beta-browser",
+  "version": "0.8.8",
+  "description": "Veyro 0.8.8 - refreshed identity, personalization and appearance.",
+  "main": "electron/main.js",
+  "author": "SyntrixDev",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "publish:win": "npm run dist:win",
+    "pack:win": "electron-builder --win dir --x64",
+    "check": "node scripts/check-project.js",
+    "postinstall": "node scripts/ensure-electron.js",
+    "repair:electron": "node scripts/ensure-electron.js --force",
+    "test:protocols": "node scripts/test-external-protocols.js",
+    "test:internal-pages": "node scripts/test-internal-pages.js",
+    "test:current-tab": "node scripts/test-current-tab.js",
+    "test": "npm run check && npm run test:protocols && npm run test:internal-pages && npm run test:current-tab && npm run test:update-welcome && npm run test:pip && npm run test:session && npm run test:platform && npm run test:website-user-agent && npm run test:view-startup && npm run test:dependency-integrity && npm run test:account-profile && npm run test:search-home && npm run test:setup-loader && npm run test:maintenance && npm run test:loading-recovery && npm run test:layering && npm run test:publisher-root && npm run test:homepage-visibility && npm run test:theme-icon && npm run test:global-wallpaper && npm run test:shop-enhancements && npm run test:beta-explore && npm run test:auto-update",
+    "test:pip": "node scripts/test-pip.js",
+    "test:session": "node scripts/test-session-state.js",
+    "test:platform": "node scripts/test-platform.js",
+    "test:website-user-agent": "node scripts/test-website-user-agent.js",
+    "test:view-startup": "node scripts/test-view-startup.js",
+    "check:deps": "node scripts/verify-dependencies.js --build",
+    "test:dependency-integrity": "node scripts/test-dependency-integrity.js",
+    "test:account-profile": "node scripts/test-account-profile.js",
+    "test:search-home": "node scripts/test-search-home.js",
+    "test:setup-loader": "node scripts/test-setup-loader.js",
+    "test:maintenance": "node scripts/test-maintenance.js",
+    "test:loading-recovery": "node scripts/test-loading-recovery.js",
+    "test:layering": "node scripts/test-layering.js",
+    "test:update-welcome": "node scripts/test-update-welcome.js",
+    "test:publisher-root": "node scripts/test-publisher-root.js",
+    "sync:config": "node scripts/sync-config-version.js",
+    "prestart": "npm run sync:config",
+    "predev": "npm run sync:config",
+    "predist:win": "npm run sync:config",
+    "prepublish:win": "npm run sync:config",
+    "test:homepage-visibility": "node scripts/test-homepage-visibility.js",
+    "test:theme-icon": "node scripts/test-theme-icon.js",
+    "test:global-wallpaper": "node scripts/test-global-wallpaper.js",
+    "test:shop-enhancements": "node scripts/test-shop-enhancements.js",
+    "test:beta-explore": "node scripts/test-beta-explore.js",
+    "test:auto-update": "node scripts/test-auto-update.js"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.betabrowser.desktop",
+    "productName": "Veyro",
+    "artifactName": "VeyroInstaller.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**/*",
+      "themes/**/*",
+      "extensions/**/*",
+      "mods/**/*",
+      "assets/**/*",
+      "update-config.json",
+      "package.json",
+      "CHANGELOG.md",
+      "browser-config.json",
+      "app-icons/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "app-icons/veyro.ico",
+      "artifactName": "VeyroInstaller.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Veyro",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerIcon": "app-icons/veyro.ico",
+      "uninstallerIcon": "app-icons/veyro.ico",
+      "installerHeaderIcon": "app-icons/veyro.ico",
+      "include": "build/installer.nsh",
+      "uninstallDisplayName": "Veyro"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "braxthedev",
+        "repo": "beta-browser",
+        "releaseType": "release"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "scripts/windows/repair-shortcuts.ps1",
+        "to": "repair-shortcuts.ps1"
+      },
+      {
+        "from": "app-icons",
+        "to": "app-icons"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/braxthedev/beta-browser.git"
+  },
+  "homepage": "https://github.com/braxthedev/beta-browser",
+  "bugs": {
+    "url": "https://github.com/braxthedev/beta-browser/issues"
+  }
+}

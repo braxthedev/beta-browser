@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../app-icons/veyro.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https: http: file:; media-src 'self' file: blob:; font-src 'self' data:; connect-src 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Veyro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tabs-top sidebar-left">
+  <div id="app-wallpaper-layer" aria-hidden="true"><img id="app-wallpaper-image" alt=""><video id="app-wallpaper-video" muted autoplay loop playsinline></video><div class="app-wallpaper-scrim"></div><div class="app-wallpaper-ambient ambient-a"></div><div class="app-wallpaper-ambient ambient-b"></div></div>
+  <div id="app-shell">
+    <header id="titlebar">
+      <div class="brand drag-region" aria-label="Veyro">
+        <div class="brand-mark"><img src="../../app-icons/veyro.png" alt="Veyro icon"></div>
+        <div class="brand-copy"><strong>Veyro</strong><span>YOUR SPACE ON THE WEB</span></div>
+      </div>
+      <div id="tab-strip" aria-label="Browser tabs">
+        <button id="tabs-scroll-left" class="tab-scroll-arrow left" type="button" title="Scroll tabs left" aria-label="Scroll tabs left" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+        <div id="tab-list" tabindex="0" aria-label="Open tabs"></div>
+        <button id="tabs-scroll-right" class="tab-scroll-arrow right" type="button" title="Scroll tabs right" aria-label="Scroll tabs right" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+        <button id="add-tab" class="add-tab" title="New tab (Ctrl+T)" aria-label="New tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div id="window-controls">
+        <button id="minimize-window" class="window-button" title="Minimize" aria-label="Minimize">-</button>
+        <button id="maximize-window" class="window-button" title="Maximize" aria-label="Maximize">[]</button>
+        <button id="close-window" class="window-button close" title="Close" aria-label="Close">x</button>
+      </div>
+    </header>
+
+    <section id="toolbar">
+      <div class="nav-controls">
+        <button id="address-expand" class="icon-button address-expand" title="Quick search (Ctrl+L or /)" aria-label="Open quick search"><span class="search-glass" aria-hidden="true"></span></button>
+        <button id="go-back" class="icon-button" title="Back" aria-label="Back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+        <button id="go-forward" class="icon-button" title="Forward" aria-label="Forward" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <button id="reload-page" class="icon-button" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6l2 2M4 17v-5h5m-3 3a7.5 7.5 0 0 0 13.2-3"/></svg></button>
+        <button id="home-page" class="icon-button" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+      </div>
+      <form id="address-form" autocomplete="off">
+        <span class="address-security" aria-hidden="true">URL</span>
+        <input id="address-input" type="text" spellcheck="false" placeholder="Search or enter an address" aria-label="Address and search">
+        <button id="bookmark-current" type="button" class="address-action" title="Add bookmark" aria-label="Add bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></svg></button>
+      </form>
+      <div class="toolbar-actions">
+        <div id="beta-account-menu" class="beta-account-menu">
+          <button id="beta-account-button" class="beta-account-button" type="button" title="Open Veyro Account profile" aria-haspopup="true" aria-label="Veyro Account">
+            <span id="beta-account-avatar" class="beta-account-avatar">B</span>
+            <span class="beta-account-button-copy"><strong id="beta-account-name">Veyro Account</strong><small id="beta-account-subtitle">Local profile</small></span>
+          </button>
+        </div>
+        <button id="main-menu-button" class="icon-button settings-top-button" title="Settings and browser sections" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l-.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg></button>
+      </div>
+    </section>
+
+    <div id="bookmarks-bar" class="bookmarks-bar hidden" aria-label="Bookmarks bar"><div id="bookmarks-items"></div></div>
+
+    <div id="find-bar" class="find-bar hidden">
+      <input id="find-input" placeholder="Find on page" aria-label="Find on page">
+      <button id="find-close" title="Close" aria-label="Close">x</button>
+    </div>
+
+    <main id="main-area">
+      <aside id="sidebar">
+        <div id="workspace-name" class="workspace-name" title="Current workspace">Personal</div>
+        <nav class="side-nav primary-nav" aria-label="Main browser sections">
+          <button class="side-item active" data-panel="home" title="Home"><span class="side-icon">HM</span><span>Home</span></button>
+          <button class="side-item" data-panel="rewards" title="Rewards and levels"><span class="side-icon">RW</span><span>Rewards</span><span id="sidebar-level" class="side-count">1</span></button>
+          <button class="side-item" data-panel="shop" title="Beta Shop"><span class="side-icon">SH</span><span>Shop</span></button>
+          <button class="side-item" data-panel="tools" title="Browser tools"><span class="side-icon">TL</span><span>Tools</span></button>
+        </nav>
+        <section class="quick-access-menu" aria-label="Quick access">
+          <button id="quick-access-toggle" class="side-item quick-access-toggle" type="button" aria-expanded="true" aria-controls="quick-access-items" title="Quick access bookmarks">
+            <span class="side-icon">QA</span><span>Quick access</span><span class="settings-chevron" aria-hidden="true"></span>
+          </button>
+          <nav id="quick-access-items" class="quick-access-items" aria-label="Quick access bookmarks"></nav>
+        </section>
+        <div class="sidebar-bottom">
+          <div class="settings-menu">
+            <button id="settings-toggle" class="side-item settings-toggle" type="button" aria-expanded="false" aria-controls="settings-subnav" title="Settings and browser sections">
+              <span class="side-icon">ST</span><span>Settings</span><span class="settings-chevron" aria-hidden="true"></span>
+            </button>
+            <nav id="settings-subnav" class="settings-subnav hidden" aria-label="Settings and browser sections">
+              <button class="side-item sub-item" data-panel="settings"><span class="side-icon">GE</span><span>General settings</span></button>
+              <button class="side-item sub-item" data-panel="workspaces"><span class="side-icon">WS</span><span>Workspaces & tabs</span></button>
+              <button class="side-item sub-item" data-panel="bookmarks"><span class="side-icon">BK</span><span>Bookmarks</span></button>
+              <button class="side-item sub-item" data-panel="history"><span class="side-icon">HI</span><span>History</span></button>
+              <button class="side-item sub-item" data-panel="downloads"><span class="side-icon">DL</span><span>Downloads</span></button>
+              <button class="side-item sub-item" data-panel="mods"><span class="side-icon">AP</span><span>Appearance</span></button>
+              <button class="side-item sub-item" data-panel="extensions"><span class="side-icon">EX</span><span>Extensions</span></button>
+              <button class="side-item sub-item" data-panel="updates"><span class="side-icon">UP</span><span>Updates</span><span id="update-dot" class="status-dot hidden"></span></button>
+              <button class="side-item sub-item" data-panel="admin"><span class="side-icon">AD</span><span>Admin</span></button>
+            </nav>
+          </div>
+          <div class="sidebar-version">BETA <span id="app-version">0.8.7</span></div>
+        </div>
+      </aside>
+
+      <section id="page-region">
+        <div id="web-content" aria-label="Web page area">
+          <div id="page-input-proxy" class="page-input-proxy" aria-hidden="true"></div>
+          <div id="page-placeholder" class="page-placeholder hidden" aria-hidden="true">
+            <div class="placeholder-mark"><img src="../../app-icons/veyro.png" alt="Veyro"></div>
+            <span>Loading your page...</span>
+          </div>
+          <section id="panel-overlay" class="panel-overlay hidden" aria-live="polite">
+            <div class="panel-topline">
+              <div><div class="eyebrow" id="panel-eyebrow">BETA BROWSER</div><h1 id="panel-title">Settings</h1></div>
+              <button id="panel-close" class="panel-close" title="Close panel" aria-label="Close panel">x</button>
+            </div>
+            <div id="panel-content" class="panel-content"></div>
+          </section>
+        </div>
+        <footer id="statusbar">
+          <span id="page-status">Ready</span>
+          <span class="status-right"><span class="privacy-pill">LOCAL PROFILE</span><span id="zoom-label">100%</span></span>
+        </footer>
+      </section>
+    </main>
+
+    <div id="beta-explore-layer" class="beta-explore-layer hidden" role="region" aria-label="Veyro Explore guide">
+    <section class="beta-explore-dialog">
+      <div class="beta-explore-top"><span class="beta-explore-brand"><img src="../../app-icons/veyro.png" alt=""> BETA EXPLORE</span><span id="beta-explore-progress">1 / 22</span></div>
+      <div class="beta-explore-progress"><span id="beta-explore-progress-fill"></span></div>
+      <div class="beta-explore-kicker" id="beta-explore-kicker">GETTING STARTED</div>
+      <h2 id="beta-explore-title">Welcome to Veyro</h2>
+      <div class="beta-explore-guide">
+        <div class="beta-mascot-wrap" aria-label="Bit, the Veyro B icon">
+          <img class="beta-mascot-icon" src="../../app-icons/veyro.png" alt="Bit, the Veyro B icon">
+          <span class="beta-mascot-name">BIT</span>
+        </div>
+        <div class="beta-explore-speech">
+          <span class="beta-explore-speaker">BIT SAYS</span>
+          <p id="beta-explore-voice">Hey! I'm Bit. I'll show you around Veyro, one easy step at a time.</p>
+        </div>
+      </div>
+      <p id="beta-explore-copy">A quick tour will show you where everything lives. You can skip it or come back any time from Settings.</p>
+      <div class="beta-explore-tip" id="beta-explore-tip">You are always in control. Nothing will be changed without your action.</div>
+      <div class="beta-explore-actions"><button id="beta-explore-skip" class="explore-skip" type="button">Skip tour</button><div><button id="beta-explore-back" class="explore-back" type="button">Back</button><button id="beta-explore-next" class="explore-next" type="button">Next <span aria-hidden="true">→</span></button></div></div>
+    </section>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  </div>
+
+  <div id="startup-loader" class="startup-loader" role="status" aria-live="polite" aria-label="Veyro is loading">
+    <div class="startup-loader-glow glow-one"></div><div class="startup-loader-glow glow-two"></div>
+    <div class="startup-loader-card">
+      <div class="startup-loader-mark"><img src="../../assets/veyro.png" alt="Veyro icon"><i></i></div>
+      <div class="startup-loader-eyebrow">YOUR SPACE ON THE WEB</div>
+      <strong>Veyro</strong>
+      <span id="startup-loader-status">Preparing your workspace…</span>
+      <div class="startup-loader-track"><span></span></div>
+      <div class="startup-loader-steps"><span class="active">Browser</span><b></b><span>Tabs</span><b></b><span>Ready</span></div>
+      <small>Startup is limited to 10 seconds. Your tabs and profile stay safe.</small>
+      <div id="startup-loader-actions" class="startup-loader-actions">
+        <button id="startup-skip" class="startup-loader-primary" type="button">Skip loading</button>
+        <button id="startup-retry" type="button">Retry startup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-layer" class="confirm-layer hidden" role="presentation" aria-hidden="true">
+    <section class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <div class="confirm-mark">!</div>
+      <h2 id="confirm-title">Confirm action</h2>
+      <p id="confirm-message">Are you sure you want to continue?</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="action-button subtle" type="button">Cancel</button>
+        <button id="confirm-accept" class="action-button danger" type="button">Continue</button>
+      </div>
+    </section>
+  </div>
+
+
+  <div id="update-welcome-layer" class="update-welcome-layer hidden" role="dialog" aria-modal="true" aria-labelledby="update-welcome-title">
+    <section class="update-welcome-card">
+      <div class="update-welcome-art"><div class="update-welcome-orbit orbit-a"></div><div class="update-welcome-orbit orbit-b"></div><div class="update-welcome-mark"><img src="../../app-icons/veyro.png" alt="Veyro"></div></div>
+      <span class="update-welcome-eyebrow">UPDATE COMPLETE</span>
+      <h2 id="update-welcome-title">A fresher Veyro awaits.</h2>
+      <p id="update-welcome-copy">Your browser has been updated. Your tabs, profile and settings are ready.</p>
+      <div class="update-welcome-version"><span id="update-welcome-from">Previous version</span><i>→</i><strong id="update-welcome-to">0.8.7</strong></div>
+      <button id="update-welcome-continue" type="button">Continue <span aria-hidden="true">↗</span></button>
+      <small>Your browsing data stays on this device.</small>
+    </section>
+  </div>
+
+  <div id="update-prompt-layer" class="update-prompt-layer hidden" role="dialog" aria-modal="true" aria-labelledby="update-prompt-title">
+    <section class="update-prompt-card">
+      <div class="update-prompt-brand"><img src="../../app-icons/veyro.png" alt=""><span>BETA BROWSER UPDATE</span></div>
+      <span id="update-prompt-status" class="update-prompt-status">UPDATE AVAILABLE</span>
+      <h2 id="update-prompt-title">A new Veyro version is available.</h2>
+      <p id="update-prompt-copy">Choose Download update to fetch it quietly in the background. Veyro stays usable.</p>
+      <div id="update-prompt-progress" class="update-prompt-progress"><span id="update-prompt-progress-fill"></span></div>
+      <div class="update-prompt-actions"><button id="update-prompt-later" type="button" class="action-button subtle">Later</button><button id="update-prompt-download" type="button" class="action-button">Download update</button><button id="update-prompt-install" type="button" class="action-button hidden">Restart to update</button></div>
+      <small>Your tabs, profile, bookmarks and settings stay on this device.</small>
+    </section>
+  </div>
+
+  <div id="command-layer" class="command-layer hidden" role="dialog" aria-modal="true" aria-label="Beta command bar">
+    <section class="command-card">
+      <div class="command-heading"><span class="command-mark"><img src="../../app-icons/veyro.png" alt="Veyro"></span><div><strong>Beta Command</strong><small>Type /help to see available commands</small></div><kbd>ESC</kbd></div>
+      <form id="command-form" autocomplete="off"><span class="command-prompt">/</span><input id="command-input" type="text" spellcheck="false" placeholder="Type a command..." aria-label="Command"><button type="submit" class="command-run">Run</button></form>
+      <div id="command-suggestions" class="command-suggestions"><span>/help</span><span>/settings</span><span>/market</span><span>/offline</span><span>/speedtest</span></div>
+    </section>
+  </div>
+
+  <div id="startup-intro" class="startup-intro" role="status" aria-live="polite">
+    <div class="intro-content">
+      <div id="intro-lockup" class="intro-lockup">
+        <div class="intro-logo"><img src="../../assets/veyro.png" alt="Veyro icon"></div>
+        <div class="intro-brand-copy"><strong>Veyro</strong><small>YOUR SPACE ON THE WEB</small></div>
+      </div>
+      <div class="intro-tagline">Your space. Your web.</div>
+      <div class="intro-progress"><span></span></div>
+      <div id="intro-status" class="intro-status">Preparing your workspace</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

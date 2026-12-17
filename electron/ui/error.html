@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../BetaBrowser.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <title>Veyro - Startup problem</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", Arial, sans-serif; background: #141923; color: #eef2f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px; background: radial-gradient(ellipse at 85% -10%, rgba(104,128,183,.20), transparent 44%), #141923; }
+    .header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .mark { width: 52px; height: 52px; display: grid; place-items: center; border:0; border-radius:0; background:transparent; } .mark img { width:100%; height:100%; object-fit:contain; }
+    h1 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+    .subtitle { margin: 4px 0 0; color: #96a4bb; font-size: 12px; }
+    .card { border: 1px solid #293346; border-radius: 16px; background: rgba(26,33,47,.88); padding: 18px; }
+    h2 { margin: 0 0 8px; font-size: 15px; }
+    #message { color: #bdc7d8; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 150px; overflow: auto; }
+    .logs { color: #8190a9; font-size: 11px; margin-top: 12px; overflow-wrap: anywhere; }
+    .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    button { border: 1px solid #354258; border-radius: 11px; padding: 10px 19px; font: 600 13px "Segoe UI", sans-serif; cursor: pointer; transition: background .16s ease, transform .16s ease; }
+    button:hover { transform: translateY(-1px); }
+    button:focus-visible { outline: 2px solid #9bb6f2; outline-offset: 3px; }
+    #close { background: #222c3c; color: #e4eaf3; }
+    #restart { background: #647fb8; border-color: #718dc7; color: white; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } button:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="mark" aria-hidden="true"><img src="../../BetaBrowser.ico" alt="Veyro"></div>
+    <div><h1>Veyro needs a restart</h1><p class="subtitle">Your saved tabs and settings have not been deleted.</p></div>
+  </header>
+  <main class="card">
+    <h2 id="error-title">The browser could not finish starting</h2>
+    <div id="message">An unexpected error occurred.</div>
+    <div class="logs">Diagnostic logs: <span id="logs"></span></div>
+  </main>
+  <div class="actions">
+    <button id="close" type="button">Close</button>
+    <button id="restart" type="button">Restart</button>
+  </div>
+  <script src="error.js"></script>
+</body>
+</html>

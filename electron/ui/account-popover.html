@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../BetaBrowser.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veyro Account</title>
+  <link rel="stylesheet" href="account-popover.css">
+  <script defer src="account-popover.js"></script>
+</head>
+<body>
+  <section id="account-card" class="account-card" aria-label="Veyro Account summary">
+    <header class="identity">
+      <div class="avatar" id="avatar"><span id="avatar-initial">B</span><img id="avatar-image" alt="" hidden></div>
+      <div class="identity-copy"><strong id="account-name">Veyro Account</strong><small id="account-email">Local profile</small></div>
+    </header>
+    <p id="account-description" class="description">Create a profile description to tell creators a little about yourself.</p>
+    <div class="stats">
+      <div><small>CREDITS</small><strong id="account-credits">50 C</strong></div>
+      <div><small>LEVEL</small><strong id="account-level">1</strong></div>
+    </div>
+    <button id="open-profile" type="button">Open Profile <span aria-hidden="true">&#8594;</span></button>
+  </section>
+</body>
+</html>
