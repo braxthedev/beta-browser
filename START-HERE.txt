@@ -1,0 +1,22 @@
+BETA BROWSER 0.8.5 - START HERE
+
+TO GET THE WINDOWS INSTALLER:
+1. Extract this complete BetaBrowser-0.8.5 folder.
+2. Double-click BETAPUBLISH.cmd.
+3. Sign in to GitHub as braxthedev when the browser sign-in opens.
+4. The helper tests and publishes the source, starts the Windows installer build, checks the installer plus latest.yml and blockmap, downloads the installer, and offers to launch Setup.
+5. After Setup completes, open Beta Browser from the desktop or Start menu.
+
+NORMAL USERS DO NOT NEED NODE.JS. GitHub Actions builds the Windows installer remotely.
+
+IMPORTANT: This project publishes source code to the public repository https://github.com/braxthedev/beta-browser. Do not put passwords, tokens, or private files into this folder.
+
+FEATURES: Beta Home and Google Search; tabs and session restore; workspaces; bookmarks, history and downloads; themes and global image/video wallpapers; Beta Account, Credits and Rewards; Beta Market and Creator tools; offline mini-games; extensions; network speed test; video Picture-in-Picture; external app permission prompts; maintenance controls; and the 22-step Beta Explore guide.
+
+BIT: Beta Explore uses the actual Beta Browser B app icon as Bit. No separate animal character.
+
+AUTOMATIC UPDATES: Installed builds check GitHub Releases on startup and every six hours, download updates in the background, and can install on quit. From 0.8.5, an in-app prompt offers Later and Restart & install. No website visit is needed. The 0.8.1 UI predates the new prompt; after 0.8.5 is published it can use the existing background updater, but may not display the new prompt until 0.8.5 itself is installed.
+
+PUBLISHER SAFETY: No repository reset, tag deletion, or force-push. Existing Git history and releases are preserved. The publisher checks for all three update assets before claiming the release is ready.
+
+If publishing fails, keep the terminal message and inspect https://github.com/braxthedev/beta-browser/actions.
