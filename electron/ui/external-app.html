@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../BetaBrowser.ico" type="image/x-icon">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>Open desktop app</title>
+<style>
+:root{color-scheme:dark;font-family:Segoe UI,Arial,sans-serif;background:#151d1a;color:#edf2ee}*{box-sizing:border-box}body{margin:0;padding:24px;background:radial-gradient(ellipse at 10% 0%,#263a32 0,transparent 58%),#151d1a}.card{border:1px solid #35483f;background:#1d2923;border-radius:20px;padding:22px;box-shadow:0 18px 55px #0005}.top{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:0;border-radius:0;background:transparent;display:grid;place-items:center}.mark img{width:100%;height:100%;object-fit:contain}.muted{color:#aab8ae;font-size:13px;line-height:1.55}.app{font-weight:700;font-size:18px;margin:18px 0 5px}.site{font-size:13px;color:#c1cec5;margin-bottom:8px}.url{font-size:11px;color:#9aaa9f;overflow-wrap:anywhere;max-height:34px;overflow:hidden}.remember{display:flex;align-items:center;gap:8px;margin-top:17px;font-size:12px;color:#c1cec5}input{accent-color:#8bb99c}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}button{border:1px solid #43584c;border-radius:11px;padding:10px 16px;background:#26362d;color:#e8f0ea;font-weight:600;cursor:pointer}button.primary{background:#789c83;border-color:#789c83;color:#102017}button:hover{filter:brightness(1.12)}.close{margin-left:auto;background:transparent;border:0;padding:5px 9px;color:#aab8ae}
+</style>
+</head>
+<body><main class="card">
+<div class="top"><div class="mark"><img src="../../BetaBrowser.ico" alt="Beta Browser"></div><div><strong>Beta Browser</strong><div class="muted">Open with Windows</div></div><button class="close" id="x" aria-label="Close">X</button></div>
+<div class="app" id="app-name">An installed app</div><div class="site" id="site-name">A website wants to open this app.</div><div class="url" id="url-preview"></div>
+<label class="remember"><input type="checkbox" id="remember"> Always allow this app link from this website (like Chrome)</label>
+<div class="actions"><button id="cancel">Cancel</button><button class="primary" id="open">Open app</button></div>
+</main><script src="external-app.js"></script></body></html>

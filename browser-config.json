@@ -1,0 +1,14 @@
+{
+  "version": "0.8.7",
+  "appName": "Beta Browser",
+  "searchProvider": "google",
+  "startingCredits": 50,
+  "betaAccountWelcomeCredits": 100,
+  "startingXp": 0,
+  "creatorPublishingFee": 100,
+  "defaultTheme": "soft-midnight",
+  "restoreSession": true,
+  "autoCheckUpdates": true,
+  "autoDownloadUpdates": false,
+  "updateCheckIntervalMinutes": 10
+}
