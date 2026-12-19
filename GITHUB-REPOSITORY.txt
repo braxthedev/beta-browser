@@ -1,0 +1,7 @@
+VEYRO OFFICIAL REPOSITORY
+https://github.com/braxthedev/beta-browser
+
+Actions: https://github.com/braxthedev/beta-browser/actions
+Releases: https://github.com/braxthedev/beta-browser/releases
+
+Run VEYROPUBLISH.cmd to publish this Veyro source and generate the Windows installer.

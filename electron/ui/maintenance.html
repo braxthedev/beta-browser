@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../app-icons/veyro.png" type="image/png">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veyro - Maintenance</title>
+<style>
+:root{color-scheme:dark;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:#101722;color:#edf3fb}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 18% 0%,rgba(97,130,184,.24),transparent 42%),radial-gradient(ellipse at 100% 100%,rgba(96,151,136,.12),transparent 42%),#101722}.card{width:min(560px,100%);padding:36px;border:1px solid rgba(226,237,251,.12);border-radius:24px;background:rgba(25,34,48,.94);box-shadow:0 28px 90px rgba(0,0,0,.4)}.mark{width:64px;height:64px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none}.mark img{width:100%;height:100%;object-fit:contain}.eyebrow{margin-top:24px;color:#93a9ca;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}h1{margin:8px 0 10px;font-size:27px;letter-spacing:-.7px}p{color:#aab8ca;font-size:13px;line-height:1.65}.status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 11px;border:1px solid rgba(245,190,115,.2);border-radius:999px;background:rgba(194,139,72,.1);color:#e8c99e;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#dfaa61;box-shadow:0 0 0 4px rgba(223,170,97,.12)}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}button{border:1px solid rgba(226,237,251,.14);border-radius:11px;padding:11px 15px;background:#28384f;color:#f5f8fc;font:600 12px inherit;cursor:pointer}button.primary{background:#7897c5;border-color:#7897c5;color:#111927}button:disabled{opacity:.55;cursor:wait}.local-unlock{display:none;margin-top:24px;padding-top:20px;border-top:1px solid rgba(226,237,251,.1)}.local-unlock.visible{display:block}.local-unlock label{display:block;margin-bottom:8px;color:#c5d0df;font-size:11px}.local-unlock input{width:100%;padding:11px 12px;border:1px solid rgba(226,237,251,.16);border-radius:10px;background:#101722;color:#fff;outline:none}.note{margin-top:20px;color:#74869f;font-size:10px}.error{min-height:16px;margin-top:8px;color:#f0a2a8;font-size:11px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark"><img src="../../app-icons/veyro.png" alt="Veyro"></div>
+  <div class="eyebrow">VEYRO SERVICE STATUS</div>
+  <h1>We'll be back shortly.</h1>
+  <p id="message">Veyro can't be opened right now due to maintenance. Please come back later.</p>
+  <div class="status"><span class="dot"></span><span id="scope">Maintenance active</span></div>
+  <div class="actions"><button class="primary" id="check">Check again</button><button id="restart">Restart browser</button><button id="close">Close</button></div>
+  <section class="local-unlock" id="local-unlock"><label for="admin-code">Disable maintenance on this PC (admin access code)</label><input id="admin-code" type="password" autocomplete="current-password" maxlength="80" placeholder="Admin access code"><div class="actions"><button class="primary" id="disable-local">Re-enable on this PC</button></div><div class="error" id="error"></div></section>
+  <section class="local-unlock" id="global-unlock"><label for="global-token">Admin: disable worldwide maintenance</label><input id="global-token" type="password" autocomplete="off" maxlength="512" placeholder="Global maintenance token"><div class="actions"><button class="primary" id="disable-global">Disable worldwide</button></div><div class="error" id="global-error"></div></section>
+  <div class="note">Your tabs and browser profile are preserved while maintenance is active.</div>
+</main>
+<script src="maintenance.js"></script>
+</body>
+</html>

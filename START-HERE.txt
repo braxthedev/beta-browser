@@ -1,0 +1,27 @@
+VEYRO 0.9.0 - START HERE
+
+DEVELOPERS
+1. Extract the complete Veyro-0.9.0 folder.
+2. Double-click VEYROPUBLISH.cmd.
+3. Confirm the GitHub account is braxthedev if prompted.
+4. The publisher synchronizes all version manifests, runs the full npm test suite, pushes source without resetting history, dispatches the Windows build, verifies the installer + blockmap + latest.yml, then downloads VeyroInstaller.exe.
+
+BUILDING LOCALLY
+- Use Developer Tools\Build-Windows.cmd to install pinned dependencies, run tests and build the Windows installer.
+- Node.js 22.12+, npm, Git and GitHub CLI are needed for development/publishing. Normal installed users do not need Node.js.
+
+DESKTOP SHORTCUTS AND ICONS
+- The installer creates a Veyro desktop shortcut if missing. If Veyro.lnk already exists, it updates that link instead of creating a duplicate.
+- A legacy BetaBrowser desktop link is renamed/reused when no Veyro link exists.
+- Five built-in Veyro icons are selectable in Settings. Changing the selection updates the running app and installed shortcuts.
+- The Start Menu shortcut is also ensured. Existing taskbar pins are updated only when they belong to Veyro.
+
+CLEANUP
+- Normal NSIS upgrade cleanup replaces old application files in the install directory.
+- Publishing removes only an old VeyroInstaller.exe and its matching blockmap from Downloads before downloading a replacement. After a successful launched setup, the downloaded installer files are removed. Unrelated files are never deleted.
+
+UPDATES
+- Installed builds check on startup and every 10 minutes. Downloads require acceptance in the in-app prompt and install over the existing app on restart.
+
+REPOSITORY
+https://github.com/braxthedev/beta-browser (retained for update-feed compatibility).

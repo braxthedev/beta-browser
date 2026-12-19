@@ -1,0 +1,13 @@
+{
+  "provider": "github",
+  "owner": "braxthedev",
+  "repo": "beta-browser",
+  "checkOnStartup": true,
+  "autoDownload": false,
+  "autoInstallOnQuit": false,
+  "maintenanceStatusUrl": "",
+  "maintenanceAdminUrl": "",
+  "startupCheckDelayMs": 5000,
+  "checkIntervalMinutes": 10,
+  "version": "0.9.0"
+}
